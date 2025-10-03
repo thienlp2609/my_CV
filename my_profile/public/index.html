@@ -1,0 +1,214 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>CV - Giới thiệu bản thân</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg:#0f172a;         /* nền tổng thể (xanh đen) */
+      --panel:#0d1b2a;      /* nền sidebar */
+      --panel-2:#132b3a;    /* viền nhạt */
+      --fg:#e6f1ff;         /* chữ chính */
+      --muted:#9fb3c8;      /* chữ phụ */
+      --accent:#20c997;     /* xanh viền tiêu đề */
+      --line:#0ea5a6;       /* đường line mảnh */
+      --chip:#143a4a;       /* chip skill */
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial;
+      background:#0b1220; color:var(--fg);
+    }
+
+    /* Layout 2 cột giống ảnh */
+    .wrap{
+      max-width:1100px; margin:16px auto; border-radius:10px; overflow:hidden;
+      background:#0b1220; border:1px solid #0f2130;
+      display:grid; grid-template-columns: 280px 1fr;
+    }
+
+    /* Sidebar trái */
+    .sidebar{
+      background:linear-gradient(180deg, var(--panel), #0e2030);
+      padding:22px; min-height: 100%;
+      border-right:1px solid var(--panel-2);
+    }
+    .avatar{
+      width:140px; height:140px; border-radius:50%;
+      object-fit:cover; display:block; margin:6px auto 12px auto;
+      border:6px solid #1e3244; box-shadow:0 0 0 4px #0e2636;
+      background:#08202a;
+    }
+    .name{ text-align:center; font-size:20px; font-weight:700; margin:6px 0 2px }
+    .title{ text-align:center; color:#7fe9cd; font-weight:600; margin:0 0 12px }
+
+    .section-title{
+      font-weight:700; font-size:14px; letter-spacing:.2px;
+      margin:20px 0 10px; padding-bottom:8px;
+      border-bottom:1px solid var(--panel-2);
+      color:#d7e8ff;
+    }
+    .info-list{ list-style:none; padding:0; margin:0 }
+    .info-item{
+      display:flex; align-items:center; gap:8px;
+      padding:6px 0; color:var(--fg); font-size:14px;
+    }
+    .info-item .dot{
+      width:8px; height:8px; border-radius:50%; background:#5eead4; flex:0 0 8px;
+    }
+
+    .skills{ margin-top:6px }
+    .skill{
+      display:block; background:var(--chip); border:1px solid #1d3f4f;
+      color:#cbe7ff; padding:6px 10px; border-radius:999px;
+      font-size:13px; margin:6px 6px 0 0; width:max-content;
+    }
+
+    /* Nội dung phải */
+    .content{ padding:26px 28px }
+    .block{
+      margin-bottom:28px; padding:8px 10px 18px 10px;
+      border-left:5px solid var(--accent);
+      border-bottom:1px solid #174451;
+      border-radius:6px;
+    }
+    .block h3{
+      margin:4px 0 10px; font-size:18px; letter-spacing:.3px;
+      text-transform:uppercase;
+    }
+    p{ color:var(--muted); line-height:1.7; margin:8px 0 }
+    .muted{ color:var(--muted) }
+    a{ color:#6ee7b7; text-decoration:none } a:hover{ text-decoration:underline }
+
+    /* Responsive */
+    @media (max-width: 860px){
+      .wrap{ grid-template-columns: 1fr; }
+      .sidebar{ border-right:none; border-bottom:1px solid var(--panel-2) }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- SIDEBAR TRÁI -->
+    <aside class="sidebar">
+      <!-- Avatar: để file tại public/images/avatar/avatar.jpg -->
+      <img class="avatar" src="images/avatar.jpg" alt="Avatar" onerror="this.style.display='none'">
+      <div class="name" id="full_name">Đang tải...</div>
+      <div class="title" id="title">Lập trình viên IT</div>
+
+      <div class="section-title">THÔNG TIN CÁ NHÂN</div>
+      <ul class="info-list">
+        <!-- Các dòng nào không có dữ liệu sẽ auto ẩn (JS) -->
+        <li class="info-item" id="li-email"><span class="dot"></span>
+          <a id="email" href="#" target="_blank" rel="noopener"></a>
+        </li>
+        <li class="info-item" id="li-phone"><span class="dot"></span>
+          <span id="phone"></span>
+        </li>
+        <!-- Bạn có thể thêm DOB/Giới tính/Địa chỉ khi mở rộng DB:
+        <li class="info-item" id="li-address"><span class="dot"></span><span id="address"></span></li>
+        -->
+      </ul>
+
+      <div class="section-title">KỸ NĂNG</div>
+      <div class="skills" id="skills_wrap">
+        <!-- Kỹ năng/Công nghệ sẽ render từ bảng technologies -->
+        <span class="muted">Đang tải...</span>
+      </div>
+    </aside>
+
+    <!-- NỘI DUNG PHẢI -->
+    <main class="content">
+      <section class="block" id="goal_block">
+        <h3>MỤC TIÊU NGHỀ NGHIỆP</h3>
+        <p id="bio">Đang tải mô tả/bio...</p>
+      </section>
+
+      <section class="block">
+        <h3>HỌC VẤN</h3>
+        <p><strong>Đại học Khoa học - Đại học Huế</strong></p>
+        <p>Ngành: Công nghệ thông tin</p>
+      </section>
+
+      <section class="block">
+        <h3>KINH NGHIỆM LÀM VIỆC</h3>
+        <p><strong>Đã tham gia dự án ứng dụng di động đa nền tảng.</strong></p>
+        <p>Sử dụng Flutter kết hợp với ngôn ngữ Dart.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Ẩn nhanh 1 dòng nếu không có text
+    function hideIfEmpty(el, wrapperId){
+      const v = (el.textContent || '').trim();
+      if (!v) {
+        const li = document.getElementById(wrapperId);
+        if (li) li.style.display = 'none';
+      }
+    }
+
+    async function loadProfile(){
+      try{
+        const res  = await fetch('../api/profile.php');
+        const data = await res.json();
+        if(!data){ throw new Error('Không có dữ liệu profile'); }
+
+        // Gán dữ liệu
+        document.getElementById('full_name').textContent = data.full_name || 'Chưa có tên';
+        document.getElementById('title').textContent     = data.title || '';
+        document.getElementById('bio').textContent       = data.bio || '';
+
+        const emailEl = document.getElementById('email');
+        emailEl.textContent = data.email || '';
+        emailEl.href        = data.email ? `mailto:${data.email}` : '#';
+
+        document.getElementById('phone').textContent     = data.phone || '';
+
+        // Ẩn dòng nếu rỗng
+        hideIfEmpty(emailEl, 'li-email');
+        hideIfEmpty(document.getElementById('phone'), 'li-phone');
+      }catch(e){
+        document.getElementById('full_name').textContent = 'Lỗi tải profile';
+        document.getElementById('bio').textContent       = 'Không đọc được dữ liệu từ API.';
+        console.error(e);
+      }
+    }
+
+    async function loadTechnologies(){
+      try{
+        const res  = await fetch('../api/technologies.php');
+        const list = await res.json();
+        const wrap = document.getElementById('skills_wrap');
+        wrap.innerHTML = '';
+
+        if(Array.isArray(list) && list.length){
+          list.forEach(item=>{
+            const span = document.createElement('span');
+            span.className = 'skill';
+            span.title     = item.note || '';
+            // Hiển thị "Tên (Category)" giống yêu cầu
+            span.textContent = item.category
+              ? `${item.name} (${item.category})`
+              : item.name;
+            wrap.appendChild(span);
+          });
+        }else{
+          wrap.innerHTML = '<span class="muted">Chưa có dữ liệu công nghệ.</span>';
+        }
+      }catch(e){
+        document.getElementById('skills_wrap').innerHTML =
+          '<span class="muted">Lỗi tải danh sách công nghệ.</span>';
+        console.error(e);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', ()=>{
+      loadProfile();
+      loadTechnologies();
+    });
+  </script>
+</body>
+</html>
